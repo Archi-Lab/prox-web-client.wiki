@@ -38,7 +38,7 @@ REST-Schnittstellen den Request-Body interpretieren können. Ein Projekt mitsamt
 Dieser Request-Body führt im Backend zu einem Fehler, weil der spring REST Controller unter der Relation *modules* eine URI-Liste erwartet, welche alle self Links der einzelnen Module enthält und nicht die Module mitsamt ihrem Payload selbst.
 Um dem entgegenzuwirken, wurden einige Alternativen ausprobiert und schlussendlich die beste Alternative implementiert.
 
-### Alternativen
+### Alternativen zur Modulverknüpfung
 #### Methode *addRelation*
 Alternativ können die Module über die Methode *addRelation* des genutzten Frameworks [Angular4-hal](https://github.com/masvis/angular4-hal) hinzugefügt werden, 
 wobei die Anfragen nun direkt an die Association vom Projekt zu den Modulen gerichtet werden ([Quelle](https://github.com/masvis/angular4-hal/blob/7.x/src/resource.ts)).
@@ -113,9 +113,7 @@ Infolgedessen scheint diese Variante geeignet und wurde für das Verknüpfen von
 
 ## Implementieren der Modulauswahl mit eindeutigem Studiengang
 Bisher wurde zur Modulauswahl eine Liste von Modulen angeboten. Aufgrund des Datenbestandes existieren teilweise allerdings mehrere Module, welche gleich benannt sind, jedoch unterschiedlichen Studiengängen zugeordnet sind. Da dazugehörige Studiengänge bisher nicht mit angezeigt wurden, 
-konnte der Nutzer gleichnamige Module nicht voneinander unterscheiden. Eine erste Lösung sollte es sein, die dazugehörigen Studiengänge mithilfe einer Klammerschreibweise hinter jedes Modul zu schreiben.
-<br/> 
-Bsp.: Bachelorarbeit {Informatik, Medieninformatik}
+konnte der Nutzer gleichnamige Module nicht voneinander unterscheiden. Eine erste Lösung sollte es sein, die dazugehörigen Studiengänge mithilfe einer Klammerschreibweise hinter jedes Modul zu schreiben. Bsp.: Bachelorarbeit {Informatik, Medieninformatik}
 <br/> <br/>
 Um die zu den Modulen verknüpften Studiengänge allerdings anzeigen zu können, mussten diese in einem ersten Schritt in dem Model der Module referenziert werden. Diese n-m Beziehung wird von Angular als zirkuläre Abhängigkeit in Form einer Warnung bemängelt. 
 Da sich diese zirküläre Abhängigkeit allerdings aus den Beziehungen des Datenmodells ergeben, kann dies nicht ohne weiteres verhindert werden.
