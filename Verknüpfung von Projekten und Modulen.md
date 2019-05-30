@@ -109,7 +109,7 @@ export class CustomResource extends Resource {
 Die Methode *setRelationArray* führt eine PUT-Anfrage auf die Association selbst aus und schickt als Payload eine URI-List, welche alle self-Links der Module enthält. Um die URI-Liste zu generieren, 
 wird die Methode *createUriListFromResourceArray* genutzt. Bei dieser Variante muss nun bei jeder Anzahl von Modulen nur insgesamt eine Anfrage gesendet werden, sodass keine inkonsistenten Zustände wie bei dem Aufteilen auf mehrere Anfragen entstehen können. 
 Infolgedessen scheint diese Variante geeignet und wurde für das Verknüpfen von Projekten mit Modulen genutzt.
-[prox-web-client #20]
+(ISSUE)[prox-web-client #20]
 
 ## Implementieren der Modulauswahl mit eindeutigem Studiengang
 Bisher wurde zur Modulauswahl eine Liste von Modulen angeboten. Aufgrund des Datenbestandes existieren teilweise allerdings mehrere Module, welche gleich benannt sind, jedoch unterschiedlichen Studiengängen zugeordnet sind. Da dazugehörige Studiengänge bisher nicht mit angezeigt wurden, 
@@ -117,7 +117,7 @@ konnte der Nutzer gleichnamige Module nicht voneinander unterscheiden. Eine erst
 <br/> <br/>
 Um die zu den Modulen verknüpften Studiengänge allerdings anzeigen zu können, mussten diese in einem ersten Schritt in dem Model der Module referenziert werden. Diese n-m Beziehung wird von Angular als zirkuläre Abhängigkeit in Form einer Warnung bemängelt. 
 Da sich diese zirküläre Abhängigkeit allerdings aus den Beziehungen des Datenmodells ergeben, kann dies nicht ohne weiteres verhindert werden.
-[prox-web-client #13, #14] 
+(ISSUE)[prox-web-client #13, #14] 
 
 ## Neue Modulauswahl wegen neuer Beziehung zwischen Modulen und Studiengängen
 Aufgrund der Qualität des Datenbestandes (LINK)(siehe Link zu Hops Daten) wurde die Beziehung von Modulen zu Studiengängen angepasst. Ein Modul ist nun nur noch einem einzigen Studiengang zugeordnet. Daraus ergibt sich eine 1-m Beziehung. Falls ein Modul, beispielsweise eine Bachelorarbeit, mit mehreren Studiengängen assoziiert wurde, 
