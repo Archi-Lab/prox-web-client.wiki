@@ -2,12 +2,9 @@
 
 ## Attribute "verfügbar, laufend, abgeschlossen" in PP, BA, MA-Projekten
 Diese Einsteigeraufgabe hat sich damit beschäftigt, die Status anzupassen, welche ein Projekt durchlaufen kann. Dies war eine einfache Umbenennungsaufgabe.
-(ISSUE)[prox-web-client #5]
 
 ## TH-Köln Branding
 Um ein TH-Köln Branding zu erreichen, wurde das TH-Köln Logo eingefügt und die Farben denen des TH-Köln Logos angepasst.
-
-(ISSUE)[prox-web-client #4, #17]
 
 ## Neuladen von Projekten in der Projektübersicht
 Bislang wird nach einem *POST, UPDATE, DELETE* eines Projekts immer die ganze Anwendung neu geladen, damit die Änderungen an einem Projekt in der Projektübersicht sichtbar werden. 
