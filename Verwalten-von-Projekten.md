@@ -12,11 +12,8 @@ Die Projekt-Bearbeiten-Komponente wird durch folgendes Formular verkörpert:
 
 ![Projekt-Bearbeiten-Komponente](resources/project_dialog/project_editor_update.png)
 
-(ISSUE)[prox-web-client #10]
-
 ## Löschen von Projekten im Frontend
 In der Projektübersicht können einzelne Projekte gelöscht werden. Nach einem Klick auf den Löschen-Knopf wird der Nutzer aufgefordert, den Löschvorgang zu bestätigen. Der Löschen-Knopf ist dabei jedem Projekt einzeln angehangen:
 
 ![Projekt-Löschen-Knopf](resources/project_overview/project_delete.png)
-(ISSUE)[prox-web-client #7, #12]
 
