@@ -117,7 +117,7 @@ Um die zu den Modulen verknüpften Studiengänge allerdings anzeigen zu können,
 Da sich diese zirküläre Abhängigkeit allerdings aus den Beziehungen des Datenmodells ergeben, kann dies nicht ohne weiteres verhindert werden.
 
 ## Neue Modulauswahl wegen neuer Beziehung zwischen Modulen und Studiengängen
-Aufgrund der Qualität des Datenbestandes (LINK)(siehe Link zu Hops Daten) wurde die Beziehung von Modulen zu Studiengängen angepasst. Ein Modul ist nun nur noch einem einzigen Studiengang zugeordnet. Daraus ergibt sich eine 1-m Beziehung. Falls ein Modul, beispielsweise eine Bachelorarbeit, mit mehreren Studiengängen assoziiert wurde, 
+Aufgrund der [Qualität des Datenbestandes](https://github.com/Archi-Lab/prox-module-service/wiki/hops_beispiel) wurde die Beziehung von Modulen zu Studiengängen angepasst. Ein Modul ist nun nur noch einem einzigen Studiengang zugeordnet. Daraus ergibt sich eine 1-m Beziehung. Falls ein Modul, beispielsweise eine Bachelorarbeit, mit mehreren Studiengängen assoziiert wurde, 
 so wird das Modul nun dupliziert und jedem verknüpften Studiengang einzeln zugeordnet. Infolgedessen wurde damit auch das Anzeigeverfahren von Modulen im Projekt-Erstelldialog angepasst. Nun werden Module nach Studiengängen aufgelistet: 
 
 ![Neue Modulauswahl](resources/project_dialog/module_selection_new.png)
