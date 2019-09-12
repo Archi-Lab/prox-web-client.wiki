@@ -124,8 +124,9 @@ so wird das Modul nun dupliziert und jedem verknüpften Studiengang einzeln zuge
 
 
 ## Redesign der Modulauswahl zur Verbesserung der Usability
-Da das anzeigen einer langen Liste mit allen Modulen unübersichtlich war, sollte dies noch einmal angepasst werden. Als Ablösung soll eine kleine UI-Komponente dienen, über die zunächst ein Studiengang und anschließend die gewünschten Module ausgewählt werden können. Die Umsetzung der Karte erfolgte in Form einer mit Angular Forms kompatiblen Komponente, welche als Input Element zukünftig auch in anderen Eingabemasken verwendet werden könnte. Die Komponente verhält sich wie andere Input Elemente und verfügt über eine eigene Validation (Kann als Part einer größeren Form valid/unvalid sein) sowie der Möglichkeit die Werte über die Angular Forms API auszulesen und zu setzen. Der Wert einer Karte ist hierbei stets ein Array vom Typ Modul.
+Da das anzeigen einer langen Liste mit allen Modulen unübersichtlich war, sollte dies noch einmal angepasst werden. Als Ablösung soll eine kleine UI-Komponente dienen, über die zunächst ein Studiengang und anschließend die gewünschten Module ausgewählt werden können. Die Umsetzung der Karte erfolgte in Form einer mit Angular Forms kompatiblen Komponente, welche als Input Element zukünftig auch in anderen Eingabemasken verwendet werden könnte. Die Komponente verhält sich wie andere Input Elemente und verfügt über eine eigene Validation (Kann als Part einer größeren Form valid/unvalid sein) sowie der Möglichkeit die Werte über die Angular Forms API auszulesen und zu setzen. Der Wert einer Karte ist hierbei stets vom Typ StudyCourseModuleSelectionModel, dieses enthält als Attribute den ausgewählten StudyCourse und ein Array der selektierten Module.
 
 ![Neue Modulauswahl v3](resources/project_dialog/module_selection_new_new.png)
+
 
 In der neuen Maske zum anlegen bzw. bearbeiten von Projekten existieren 1-n der neuen Karten. Neue Karten können über einen "+" Button hinzugefügt und bestehende durch ein Mülleimer Symbol Button gelöscht werden.
