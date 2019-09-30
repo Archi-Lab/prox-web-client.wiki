@@ -1,10 +1,37 @@
-## Beim Anlegen eines Projekts muss mindestens 1 Modul ausgewählt werden
+Version 3
+---
+### Redesign der Modulauswahl zur Verbesserung der Usability
+Da das anzeigen einer langen Liste mit allen Modulen unübersichtlich war, sollte dies noch einmal angepasst werden. Als Ablösung soll eine kleine UI-Komponente dienen, über die zunächst ein Studiengang und anschließend die gewünschten Module ausgewählt werden können. Die Umsetzung der Karte erfolgte in Form einer mit Angular Forms kompatiblen Komponente, welche als Input Element zukünftig auch in anderen Eingabemasken verwendet werden könnte. Die Komponente verhält sich wie andere Input Elemente und verfügt über eine eigene Validation (Kann als Part einer größeren Form valid/unvalid sein) sowie der Möglichkeit die Werte über die Angular Forms API auszulesen und zu setzen. Der Wert einer Karte ist hierbei stets vom Typ StudyCourseModuleSelectionModel, dieses enthält als Attribute den ausgewählten StudyCourse und ein Array der selektierten Module.
+
+![Neue Modulauswahl v3](resources/project_dialog/module_selection_new_new.png)
+
+In der neuen Maske zum anlegen bzw. bearbeiten von Projekten existieren 1-n der neuen Karten. Neue Karten können über einen "+" Button hinzugefügt und bestehende durch ein Mülleimer Symbol Button gelöscht werden.
+
+Version 2
+---
+### Implementieren der Modulauswahl mit eindeutigem Studiengang
+Bisher wurde zur Modulauswahl eine Liste von Modulen angeboten. Aufgrund des Datenbestandes existieren teilweise allerdings mehrere Module, welche gleich benannt sind, jedoch unterschiedlichen Studiengängen zugeordnet sind. Da dazugehörige Studiengänge bisher nicht mit angezeigt wurden, 
+konnte der Nutzer gleichnamige Module nicht voneinander unterscheiden. Eine erste Lösung sollte es sein, die dazugehörigen Studiengänge mithilfe einer Klammerschreibweise hinter jedes Modul zu schreiben. Bsp.: Bachelorarbeit {Informatik, Medieninformatik}
+<br/> <br/>
+Um die zu den Modulen verknüpften Studiengänge allerdings anzeigen zu können, mussten diese in einem ersten Schritt in dem Model der Module referenziert werden. Diese n-m Beziehung wird von Angular als zirkuläre Abhängigkeit in Form einer Warnung bemängelt. 
+Da sich diese zirküläre Abhängigkeit allerdings aus den Beziehungen des Datenmodells ergeben, kann dies nicht ohne weiteres verhindert werden.
+
+### Neue Modulauswahl wegen neuer Beziehung zwischen Modulen und Studiengängen
+Aufgrund der [Qualität des Datenbestandes](https://github.com/Archi-Lab/prox-module-service/wiki/hops_beispiel) wurde die Beziehung von Modulen zu Studiengängen angepasst. Ein Modul ist nun nur noch einem einzigen Studiengang zugeordnet. Daraus ergibt sich eine 1-m Beziehung. Falls ein Modul, beispielsweise eine Bachelorarbeit, mit mehreren Studiengängen assoziiert wurde, 
+so wird das Modul nun dupliziert und jedem verknüpften Studiengang einzeln zugeordnet. Infolgedessen wurde damit auch das Anzeigeverfahren von Modulen im Projekt-Erstelldialog angepasst. Nun werden Module nach Studiengängen aufgelistet: 
+
+![Neue Modulauswahl v2](resources/project_dialog/module_selection_new.png)
+
+
+Version 1
+---
+### Beim Anlegen eines Projekts muss mindestens 1 Modul ausgewählt werden
 Module können nun einem Projekt hinzugefügt werden. Dargestellt werden diese mithilfe einer *mat-cat-list*. 
 Einfaches Klicken wählt ein Modul aus, erneutes Klicken entwählt das Modul. Intern wird eine Liste mit allen ausgewählten Modulen gepflegt. 
 Falls diese Liste leer ist, wird auf der Benutzeroberfläche ein Element eingeblendet, welches dem Benutzer mitteilt, dass noch kein Modul ausgewählt wurde. 
 Außerdem wird verhindert, dass ein Projekt angelegt wird, obwohl noch keine Module ausgewählt wurden.
 
-## Verknüpfung von einem Projekt zu Modulen
+### Verknüpfung von einem Projekt zu Modulen
 Bei der Beziehung zwischen Projekten und Modulen handelt es sich um eine n-m Beziehung. Das Verknüpfen von Projekten und Modulen gestaltete sich jedoch nicht ganz einfach.
 Dies ist dadurch begründet, dass ein einfaches Modul-Array im projekt nicht möglich ist, weil die Module dann nicht so serialisiert werden, dass die von spring generierten 
 REST-Schnittstellen den Request-Body interpretieren können. Ein Projekt mitsamt den Modulen würde wie folgt serialisiert werden:
@@ -106,25 +133,3 @@ export class CustomResource extends Resource {
 Die Methode *setRelationArray* führt eine PUT-Anfrage auf die Association selbst aus und schickt als Payload eine URI-List, welche alle self-Links der Module enthält. Um die URI-Liste zu generieren, 
 wird die Methode *createUriListFromResourceArray* genutzt. Bei dieser Variante muss nun bei jeder Anzahl von Modulen nur insgesamt eine Anfrage gesendet werden, sodass keine inkonsistenten Zustände wie bei dem Aufteilen auf mehrere Anfragen entstehen können. 
 Infolgedessen scheint diese Variante geeignet und wurde für das Verknüpfen von Projekten mit Modulen genutzt.
-
-## Implementieren der Modulauswahl mit eindeutigem Studiengang
-Bisher wurde zur Modulauswahl eine Liste von Modulen angeboten. Aufgrund des Datenbestandes existieren teilweise allerdings mehrere Module, welche gleich benannt sind, jedoch unterschiedlichen Studiengängen zugeordnet sind. Da dazugehörige Studiengänge bisher nicht mit angezeigt wurden, 
-konnte der Nutzer gleichnamige Module nicht voneinander unterscheiden. Eine erste Lösung sollte es sein, die dazugehörigen Studiengänge mithilfe einer Klammerschreibweise hinter jedes Modul zu schreiben. Bsp.: Bachelorarbeit {Informatik, Medieninformatik}
-<br/> <br/>
-Um die zu den Modulen verknüpften Studiengänge allerdings anzeigen zu können, mussten diese in einem ersten Schritt in dem Model der Module referenziert werden. Diese n-m Beziehung wird von Angular als zirkuläre Abhängigkeit in Form einer Warnung bemängelt. 
-Da sich diese zirküläre Abhängigkeit allerdings aus den Beziehungen des Datenmodells ergeben, kann dies nicht ohne weiteres verhindert werden.
-
-## Neue Modulauswahl wegen neuer Beziehung zwischen Modulen und Studiengängen
-Aufgrund der [Qualität des Datenbestandes](https://github.com/Archi-Lab/prox-module-service/wiki/hops_beispiel) wurde die Beziehung von Modulen zu Studiengängen angepasst. Ein Modul ist nun nur noch einem einzigen Studiengang zugeordnet. Daraus ergibt sich eine 1-m Beziehung. Falls ein Modul, beispielsweise eine Bachelorarbeit, mit mehreren Studiengängen assoziiert wurde, 
-so wird das Modul nun dupliziert und jedem verknüpften Studiengang einzeln zugeordnet. Infolgedessen wurde damit auch das Anzeigeverfahren von Modulen im Projekt-Erstelldialog angepasst. Nun werden Module nach Studiengängen aufgelistet: 
-
-![Neue Modulauswahl v2](resources/project_dialog/module_selection_new.png)
-
-
-## Redesign der Modulauswahl zur Verbesserung der Usability
-Da das anzeigen einer langen Liste mit allen Modulen unübersichtlich war, sollte dies noch einmal angepasst werden. Als Ablösung soll eine kleine UI-Komponente dienen, über die zunächst ein Studiengang und anschließend die gewünschten Module ausgewählt werden können. Die Umsetzung der Karte erfolgte in Form einer mit Angular Forms kompatiblen Komponente, welche als Input Element zukünftig auch in anderen Eingabemasken verwendet werden könnte. Die Komponente verhält sich wie andere Input Elemente und verfügt über eine eigene Validation (Kann als Part einer größeren Form valid/unvalid sein) sowie der Möglichkeit die Werte über die Angular Forms API auszulesen und zu setzen. Der Wert einer Karte ist hierbei stets vom Typ StudyCourseModuleSelectionModel, dieses enthält als Attribute den ausgewählten StudyCourse und ein Array der selektierten Module.
-
-![Neue Modulauswahl v3](resources/project_dialog/module_selection_new_new.png)
-
-
-In der neuen Maske zum anlegen bzw. bearbeiten von Projekten existieren 1-n der neuen Karten. Neue Karten können über einen "+" Button hinzugefügt und bestehende durch ein Mülleimer Symbol Button gelöscht werden.
