@@ -1,6 +1,6 @@
 [Home](Home)
 
-## Routen
+## Komponenten
 1. [Startseite](Startseite)
 2. [Projektübersicht](Projektübersicht)
 3. [Projekt Editor](Projekt-Editor)
