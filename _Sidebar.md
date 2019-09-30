@@ -1,5 +1,3 @@
-[Home](Home)
-
 ## Komponenten
 1. [Startseite](Startseite)
 2. [Projektübersicht](Projektübersicht)
