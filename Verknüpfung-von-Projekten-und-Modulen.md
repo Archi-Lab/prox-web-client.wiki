@@ -1,5 +1,3 @@
-# Verknüpfung von Projekten und Modulen
-
 ## Beim Anlegen eines Projekts muss mindestens 1 Modul ausgewählt werden
 Module können nun einem Projekt hinzugefügt werden. Dargestellt werden diese mithilfe einer *mat-cat-list*. 
 Einfaches Klicken wählt ein Modul aus, erneutes Klicken entwählt das Modul. Intern wird eine Liste mit allen ausgewählten Modulen gepflegt. 
