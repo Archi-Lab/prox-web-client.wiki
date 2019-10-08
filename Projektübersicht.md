@@ -16,7 +16,7 @@ Nachdem das Attribute Betreuer hinzugefügt wurde, sollte es möglich sein, Proj
 ![Filter nach Betreuer](resources/project_overview/project_search.png)
 
 ### Erweiterte suche
-![Erweiterte Suche](https://nextcloud.samuel-bolle.de/apps/gallery/preview/198230?width=2000&height=2000&c=fa1d124b085d6843b70e1809de5480b2&requesttoken=RoQP8ZKApSSTyrWiOO4rsZ2oxDwEdX44mYnqxd%2FUgWE%3D%3ADLx1gsDR4xzEno2QAZlOy9nrjlJxWi9SruuE%2FK6Czhc%3D)
+![Erweiterte Suche](https://nextcloud.samuel-bolle.de/apps/files_sharing/publicpreview/3LyzbTmGQXKBmFa?x=1920&y=620&a=true&file=Erweiterte%2520Suche.PNG&scalingup=0)
 
 Die erweiterte Suche ermöglicht es, explizit nach bestimmten Schlagworten in einzelnen Bereichen eines Projekts zu suchen. Folgende Bereiche werden hierbei unterstützt:
 * Status
