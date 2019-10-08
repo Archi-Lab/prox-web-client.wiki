@@ -1,10 +1,12 @@
 ## Darstellung
 ...
+![Projektkachel](resources/project_overview/project_view.png)
+
 
 ## Suche
 ### Einfache Suche
 #### Überarbeitete Suche
-![Überarbeitet Suche](https://nextcloud.samuel-bolle.de/apps/gallery/preview.public/198224?width=2000&height=2000&c=e975d656afb39653965e094e2883445e&requesttoken=jUSsZy3liLwseFQ%2B7b2LYSrVtqjKen82LfMcnx1GrO0%3D%3A3gueBl6Pv9FhLScPt4vEBBLkne2%2BFDh8W4lJ%2FHYf77k%3D&token=j2FMmotaJRPWmzj)
+![Überarbeitet Suche](resources/project_overview/simple_search.PNG)
 
 In der überarbeiteten Suche existieren nur noch 2 Felder. Ein Dropdown-Menü zum auswählen des Status von den gesuchten Projekten, sowie ein Textfeld, in dem Stichwörter eingegeben werden können. Nach diesen Stichwörtern werden dann die Projekte durchsucht. Weitere Infos gibt es im [Such-Service-Wiki](https://github.com/Archi-Lab/prox-search-service/wiki).
 
@@ -16,7 +18,7 @@ Nachdem das Attribute Betreuer hinzugefügt wurde, sollte es möglich sein, Proj
 ![Filter nach Betreuer](resources/project_overview/project_search.png)
 
 ### Erweiterte suche
-![Erweiterte Suche](https://nextcloud.samuel-bolle.de/apps/files_sharing/publicpreview/3LyzbTmGQXKBmFa?x=1920&y=620&a=true&file=Erweiterte%2520Suche.PNG&scalingup=0)
+![Erweiterte Suche](resources/project_overview/extended_search.png)
 
 Die erweiterte Suche ermöglicht es, explizit nach bestimmten Schlagworten in einzelnen Bereichen eines Projekts zu suchen. Folgende Bereiche werden hierbei unterstützt:
 * Status
