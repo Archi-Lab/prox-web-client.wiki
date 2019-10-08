@@ -4,6 +4,9 @@
 In der Projektübersicht werden alle relevanten Informationen für ein Projekt dargestellt. Neben dem Titel und dem Betreuer wird in der oberen Leiste rechts der Status des Projektes angezeigt.
 
 Dadrunter folgen die Kurzbeschreibung, die Teilnahmevoraussetzungen, sowie die verschiedenen Projekttypen. Sollte die Kurzbeschreibung 800 Zeichen überschreiben, wird diese abgeschnitten und lässt sich auf Wunsch wieder ein- bzw. ausblenden.
+Darauf folgen die Tags, die dem Projekt zugeordnet wurden. 
+
+In der Fußleiste hat der Benutzer die Möglichkeit auf die Projektdetailseite weiter zu gehen. Der Projektbesitzer kann hier ebenfalls das Projekt bearbeiten oder löschen.
 
 ## Suche
 ### Einfache Suche
