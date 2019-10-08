@@ -1,7 +1,9 @@
 ## Darstellung
-...
 ![Projektkachel](resources/project_overview/project_view.png)
 
+In der Projektübersicht werden alle relevanten Informationen für ein Projekt dargestellt. Neben dem Titel und dem Betreuer wird in der oberen Leiste rechts der Status des Projektes angezeigt.
+
+Dadrunter folgen die Kurzbeschreibung, die Teilnahmevoraussetzungen, sowie die verschiedenen Projekttypen. Sollte die Kurzbeschreibung 800 Zeichen überschreiben, wird diese abgeschnitten und lässt sich auf Wunsch wieder ein- bzw. ausblenden.
 
 ## Suche
 ### Einfache Suche
