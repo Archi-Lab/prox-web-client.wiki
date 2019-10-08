@@ -5,6 +5,7 @@
    1. [Module](Verknüpfung-von-Projekten-und-Modulen)
    2. [Tags](Tags)
    3. [Autosave](Autosave)
+4. [Logout Timer](Logout-Timer)
 
 ## Technische Aspekte
 1. [Keycloak](Keycloak)
