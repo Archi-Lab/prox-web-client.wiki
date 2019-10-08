@@ -1,0 +1,1 @@
+Um dem Nutzer ein Gefühl für die Gültigkeit seiner aktuellen Session zu geben, wird ihm ein Timer der verbleibenden Gültigkeitsdauer des aktuellen Refreshtokens im Header der Seite angezeigt.
